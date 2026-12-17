@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-ivory-50 text-forest-950 font-sans antialiased; }
+  ::selection { @apply bg-gold-300 text-forest-950; }
+}
+
+@layer components {
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-600; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .gold-rule { @apply h-px w-12 bg-gradient-to-r from-gold-500 to-transparent; }
+}
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-fade-up { animation: none; }
+}
+
+dialog::backdrop { background: rgb(8 32 26 / .7); backdrop-filter: blur(4px); }
